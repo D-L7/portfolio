@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D-L7 | Web Developer</title>
+<meta name="description" content="D-L7 - Web Developer building fast, clean and scalable web apps." />
+<meta name="theme-color" content="#070b14" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#070b14;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--txt:#e6edf3;--mut:#8b98a9;--c1:#00e5ff;--c2:#7c4dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(7,11,20,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--c1)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{color:var(--mut);font-size:.92rem;transition:.2s}
+nav ul a:hover{color:var(--c1)}
+section{max-width:1050px;margin:0 auto;padding:100px 5vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.tag{font-family:'JetBrains Mono',monospace;color:var(--c1);font-size:.95rem;margin-bottom:10px}
+h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:800;line-height:1.05;background:linear-gradient(90deg,#fff,var(--c1) 55%,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,2.6vw,1.5rem);margin:18px 0 10px;min-height:2em;color:var(--txt)}
+.role::after{content:'|';color:var(--c1);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mut);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{padding:12px 26px;border-radius:12px;font-weight:600;border:1px solid var(--line);transition:.25s;display:inline-flex;gap:8px;align-items:center}
+.btn.p{background:linear-gradient(90deg,var(--c1),var(--c2));color:#05080f;border:0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,229,255,.18)}
+h2{font-size:2rem;font-weight:800;margin-bottom:34px}
+h2 span{color:var(--c1);font-family:'JetBrains Mono',monospace;font-size:1rem;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.3s}
+.card:hover{border-color:rgba(0,229,255,.45);transform:translateY(-4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card h3{margin-bottom:8px;font-size:1.15rem}
+.card p{color:var(--mut);font-size:.95rem}
+.ico{font-size:1.8rem;margin-bottom:10px}
+pre{background:#0b1220;border:1px solid var(--line);border-radius:16px;padding:22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.88rem;color:#c9d6e3}
+pre .k{color:#ff7b72}pre .s{color:#a5d6ff}pre .c{color:#7ee787}
+.stack{display:flex;flex-direction:column;gap:22px}
+.stack h4{font-family:'JetBrains Mono',monospace;color:var(--mut);font-size:.8rem;letter-spacing:.15em;margin-bottom:8px}
+.stack img{height:48px;max-width:100%}
+.soon{position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
+.soon::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(0,229,255,.08) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#ffab00;border:1px solid rgba(255,171,0,.4);border-radius:999px;padding:2px 10px;margin-bottom:10px;width:max-content}
+.contact{text-align:center}
+.contact p{color:var(--mut);margin:0 auto 28px;max-width:520px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(28px);transition:.7s}
+.rv.on{opacity:1;transform:none}
+@media(max-width:640px){nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav>
+  <a class="logo" href="#top">&lt;D-L7 /&gt;</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="tag">&gt; hello, world. I'm</div>
+  <h1>D-L7</h1>
+  <div class="role" id="role"></div>
+  <p class="lead">I build fast, clean and scalable web apps, and turn ideas into production-ready code.</p>
+  <div class="btns">
+    <a class="btn p" href="#projects">View Projects</a>
+    <a class="btn" href="https://github.com/D-L7" target="_blank" rel="noopener">GitHub &rarr;</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="rv"><span>01.</span>About</h2>
+  <div class="rv">
+<pre><span class="k">const</span> developer = {
+  name: <span class="s">"D-L7"</span>,
+  role: <span class="s">"Web Developer"</span>,
+  focus: [<span class="s">"Frontend"</span>, <span class="s">"Backend"</span>, <span class="s">"Streaming"</span>, <span class="s">"Automation"</span>],
+  languages: [<span class="s">"JavaScript"</span>, <span class="s">"Python"</span>, <span class="s">"HTML"</span>, <span class="s">"CSS"</span>],
+  currentlyLearning: [<span class="s">"System Design"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Cloud &amp; DevOps"</span>],
+  philosophy: <span class="s">"Write code that other humans love to read."</span>,
+  openToWork: <span class="c">true</span>,
+};</pre>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card rv"><div class="ico">🎨</div><h3>Frontend</h3><p>Responsive, fast and accessible interfaces with modern JavaScript, HTML and CSS.</p></div>
+    <div class="card rv"><div class="ico">⚙️</div><h3>Backend</h3><p>APIs and servers in Node.js and Python, built to be clean, secure and scalable.</p></div>
+    <div class="card rv"><div class="ico">🤖</div><h3>Automation</h3><p>Scripts and tools that remove repetitive work and speed up delivery.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="rv"><span>02.</span>Tech Stack</h2>
+  <div class="stack rv">
+    <div><h4>LANGUAGES</h4><img alt="Languages" src="https://skillicons.dev/icons?i=js,ts,py,html,css&amp;perline=10" /></div>
+    <div><h4>FRAMEWORKS</h4><img alt="Frameworks" src="https://skillicons.dev/icons?i=react,nextjs,nodejs,express,tailwind,flask&amp;perline=10" /></div>
+    <div><h4>DATABASES &amp; CLOUD</h4><img alt="Databases and cloud" src="https://skillicons.dev/icons?i=mysql,postgres,mongodb,supabase,vercel&amp;perline=10" /></div>
+    <div><h4>TOOLS</h4><img alt="Tools" src="https://skillicons.dev/icons?i=git,github,docker,linux,vscode,figma,postman&amp;perline=10" /></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="rv"><span>03.</span>Projects</h2>
+  <div class="grid">
+    <div class="card soon rv"><span class="badge">IN PROGRESS</span><h3>Project One</h3><p>Something new is being built. Stay tuned.</p></div>
+    <div class="card soon rv"><span class="badge">IN PROGRESS</span><h3>Project Two</h3><p>Something new is being built. Stay tuned.</p></div>
+    <div class="card soon rv"><span class="badge">IN PROGRESS</span><h3>Project Three</h3><p>Something new is being built. Stay tuned.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="rv"><span>04.</span>Let's Connect</h2>
+  <p class="rv">Have an idea, a project or an opportunity? Follow my work on GitHub and let's build something great together.</p>
+  <div class="btns rv" style="justify-content:center">
+    <a class="btn p" href="https://github.com/D-L7" target="_blank" rel="noopener">Visit my GitHub</a>
+    <a class="btn" href="https://github.com/D-L7?tab=followers" target="_blank" rel="noopener">Follow me</a>
+  </div>
+</section>
+
+<footer>&copy; <span id="yr"></span> D-L7. Built with passion.</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* typing roles */
+  var roles = ['Web Developer','Software Engineer','IT Enthusiast','Always Shipping'];
+  var el = document.getElementById('role'), ri = 0, ci = 0, del = false;
+  function tick(){
+    var w = roles[ri];
+    el.textContent = w.slice(0, ci);
+    if(!del && ci < w.length){ci++;setTimeout(tick,90);}
+    else if(!del){del = true;setTimeout(tick,1300);}
+    else if(ci > 0){ci--;setTimeout(tick,45);}
+    else {del = false;ri = (ri + 1) % roles.length;setTimeout(tick,300);}
+  }
+  tick();
+
+  /* scroll reveal */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(n){ io.observe(n); });
+
+  /* particle network background */
+  var cv = document.getElementById('bg'), cx = cv.getContext('2d'), W, H, pts = [], mouse = {x:-999,y:-999};
+  function size(){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    var n = Math.min(90, Math.floor(innerWidth / 16));
+    pts = [];
+    for(var i = 0; i < n; i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5*d,vy:(Math.random()-.5)*.5*d});
+  }
+  addEventListener('resize', size);
+  addEventListener('mousemove', function(e){ var d = W / innerWidth; mouse.x = e.clientX * d; mouse.y = e.clientY * d; });
+  size();
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    var link = 140 * (W / innerWidth);
+    for(var i = 0; i < pts.length; i++){
+      var p = pts[i];
+      if(!reduce){ p.x += p.vx; p.y += p.vy; }
+      if(p.x < 0 || p.x > W) p.vx *= -1;
+      if(p.y < 0 || p.y > H) p.vy *= -1;
+      cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 6.283); cx.fillStyle = 'rgba(0,229,255,.7)'; cx.fill();
+      for(var j = i + 1; j < pts.length; j++){
+        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, dist = Math.sqrt(dx*dx + dy*dy);
+        if(dist < link){ cx.strokeStyle = 'rgba(124,77,255,' + (1 - dist/link) * .35 + ')'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(q.x,q.y); cx.stroke(); }
+      }
+      var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx*mx + my*my);
+      if(md < link){ cx.strokeStyle = 'rgba(0,229,255,' + (1 - md/link) * .5 + ')'; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(mouse.x,mouse.y); cx.stroke(); }
+    }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
